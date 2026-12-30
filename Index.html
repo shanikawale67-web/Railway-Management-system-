@@ -1,1 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Railway Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🚆 Railway Management System</h1>
+  <nav>
+    <button data-tab="trains" class="active">Trains</button>
+    <button data-tab="book">Book Ticket</button>
+    <button data-tab="bookings">Bookings / PNR</button>
+    <button data-tab="admin">Add Train</button>
+  </nav>
+</header>
+<main>
+  <p id="msg" role="status"></p>
+
+  <section id="trains" class="tab active">
+    <div class="row">
+      <input id="from" placeholder="From station">
+      <input id="to" placeholder="To station">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>No.</th><th>Name</th><th>Route</th><th>Time</th><th>Fare</th><th>Seats</th><th>Action</th></tr></thead>
+        <tbody id="trainRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="book" class="tab">
+    <form id="bookForm">
+      <label>Train <select id="bTrain" required></select></label>
+      <label>Passenger name <input id="bName" required></label>
+      <label>Age <input id="bAge" type="number" min="1" max="120" required></label>
+      <label>Journey date <input id="bDate" type="date" required></label>
+      <label>Seats <input id="bSeats" type="number" min="1" max="6" value="1" required></label>
+      <button type="submit">Book Ticket</button>
+    </form>
+  </section>
+
+  <section id="bookings" class="tab">
+    <input id="pnrSearch" placeholder="Search by PNR or passenger name">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>PNR</th><th>Passenger</th><th>Train</th><th>Date</th><th>Seats</th><th>Total</th><th>Action</th></tr></thead>
+        <tbody id="bookingRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="admin" class="tab">
+    <form id="trainForm">
+      <label>Train number <input id="tNo" required pattern="\d{5}" title="5 digits"></label>
+      <label>Name <input id="tName" required></label>
+      <label>From <input id="tFrom" required></label>
+      <label>To <input id="tTo" required></label>
+      <label>Departure <input id="tTime" type="time" required></label>
+      <label>Fare (₹) <input id="tFare" type="number" min="1" required></label>
+      <label>Seats per day <input id="tSeats" type="number" min="1" required></label>
+      <button type="submit">Add Train</button>
+    </form>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
 
